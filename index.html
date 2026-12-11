@@ -158,7 +158,7 @@
             🔑 เปลี่ยนรหัส PIN
           </button>
           <button onclick="switchTeacherTab('class')" id="tab-btn-class" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white">
-            🎓 เปิด-ปิดคลาส & ตารางสอน
+            🎓 ตารางสอน & เปิด-ปิดอัตโนมัติ
           </button>
           <button onclick="switchTeacherTab('reports')" id="tab-btn-reports" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
             📊 รายงาน 20 สัปดาห์ & ประวัติ
@@ -172,62 +172,43 @@
         </div>
       </div>
 
-      <!-- แท็บ 1: เปิด-ปิดคลาสเรียน & เพิ่มตารางสอน -->
+      <!-- แท็บ 1: ระบบเปิด-ปิดอัตโนมัติตามตารางสอน & เปิดคลาสพิเศษ -->
       <div id="teacher-tab-class" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div class="lg:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">เลือกจากตารางเรียน / รายวิชา</label>
-            <select id="open-schedule-select" onchange="applyScheduleSelection()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-              <option value="">-- เลือกวิชาจากตารางสอน หรือกรอกเองด้านล่าง --</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">รหัสวิชา</label>
-            <input id="open-subject-code" type="text" placeholder="เช่น ว31105" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อวิชา</label>
-            <input id="open-subject-name" type="text" placeholder="เช่น วิทยาการคำนวณ 1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">ระดับชั้น / ห้องเรียน</label>
-            <input id="open-classroom" type="text" placeholder="เช่น ม.4/1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-        </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">คาบเรียน</label>
-            <select id="open-period" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-              <option value="คาบ 1">คาบ 1 (08:30 - 09:20)</option>
-              <option value="คาบ 2">คาบ 2 (09:20 - 10:10)</option>
-              <option value="คาบ 3">คาบ 3 (10:10 - 11:00)</option>
-              <option value="คาบ 4">คาบ 4 (11:00 - 11:50)</option>
-              <option value="คาบ 5">คาบ 5 (11:50 - 12:40)</option>
-              <option value="คาบ 6">คาบ 6 (12:40 - 13:30)</option>
-              <option value="คาบ 7">คาบ 7 (13:30 - 14:20)</option>
-              <option value="คาบ 8">คาบ 8 (14:20 - 15:10)</option>
-              <option value="คาบ 9">คาบ 9 (15:10 - 16:00)</option>
-            </select>
+        <!-- กล่องตั้งค่าระบบเปิด-ปิดอัตโนมัติตามตารางสอน -->
+        <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-emerald-950 text-sm">🤖 ระบบเปิด–ปิดคลาสอัตโนมัติตามตารางสอน (Schedule-Driven Auto Session)</h3>
+              <p class="text-xs text-slate-600">ระบบจะอ่านวันและเวลาปัจจุบันเทียบกับชีต "ตารางเรียน_รายวิชา" และเปิดให้จองเฉพาะ 30 นาทีแรกของคาบโดยอัตโนมัติ</p>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3 py-1.5 rounded-xl border border-emerald-300 shadow-sm">
+              <input id="auto-sched-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
+              <span class="text-xs font-bold text-emerald-900">เปิดใช้งานอัตโนมัติ</span>
+            </label>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">สัปดาห์ที่ (1–20)</label>
-            <select id="open-week" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></select>
-          </div>
-          <div class="col-span-2 flex gap-2">
-            <button onclick="handleOpenClass()" class="flex-1 py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition">
-              ▶️ เปิดคลาสเรียน
-            </button>
-            <button onclick="handleCloseClass()" class="flex-1 py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow transition">
-              ⏹️ ปิดคลาสเรียน
-            </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">วันจันทร์แรกของสัปดาห์ที่ 1 (วันเปิดเทอม)</label>
+              <input id="auto-semester-start" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ระยะเวลาเปิดให้จองต้นคาบ (นาที)</label>
+              <input id="auto-window-mins" type="number" min="10" max="50" value="30" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-white" />
+            </div>
+            <div>
+              <button onclick="handleSaveAutoScheduleSettings()" class="w-full py-2 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow">
+                💾 บันทึกการตั้งค่าอัตโนมัติ
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- เพิ่มรายการตารางสอนใหม่ -->
-        <details class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-          <summary class="text-xs font-bold text-slate-700 cursor-pointer">➕ เพิ่มรายวิชาเข้าตารางสอน (ตารางเรียน_รายวิชา)</summary>
-          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 mt-3">
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+          <h3 class="text-xs font-bold text-slate-800">➕ เพิ่มรายวิชาเข้าตารางสอน (เพื่อให้ระบบเปิด-ปิดอัตโนมัติในวันและคาบที่กำหนด)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
             <select id="new-sched-day" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white">
               <option value="จันทร์">จันทร์</option>
               <option value="อังคาร">อังคาร</option>
@@ -236,20 +217,76 @@
               <option value="ศุกร์">ศุกร์</option>
             </select>
             <select id="new-sched-period" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white">
-              <option value="คาบ 1">คาบ 1</option>
-              <option value="คาบ 2">คาบ 2</option>
-              <option value="คาบ 3">คาบ 3</option>
-              <option value="คาบ 4">คาบ 4</option>
-              <option value="คาบ 5">คาบ 5</option>
-              <option value="คาบ 6">คาบ 6</option>
-              <option value="คาบ 7">คาบ 7</option>
-              <option value="คาบ 8">คาบ 8</option>
-              <option value="คาบ 9">คาบ 9</option>
+              <option value="คาบ 1">คาบ 1 (08:30)</option>
+              <option value="คาบ 2">คาบ 2 (09:20)</option>
+              <option value="คาบ 3">คาบ 3 (10:10)</option>
+              <option value="คาบ 4">คาบ 4 (11:00)</option>
+              <option value="คาบ 5">คาบ 5 (11:50)</option>
+              <option value="คาบ 6">คาบ 6 (12:40)</option>
+              <option value="คาบ 7">คาบ 7 (13:30)</option>
+              <option value="คาบ 8">คาบ 8 (14:20)</option>
+              <option value="คาบ 9">คาบ 9 (15:10)</option>
             </select>
-            <input id="new-sched-code" type="text" placeholder="รหัสวิชา" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white" />
+            <input id="new-sched-code" type="text" placeholder="รหัสวิชา (เช่น ว31105)" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white" />
             <input id="new-sched-name" type="text" placeholder="ชื่อวิชา" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white" />
             <input id="new-sched-class" type="text" placeholder="ห้องเรียน (เช่น ม.4/1)" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white" />
             <button onclick="handleAddScheduleItem()" class="rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-1.5">บันทึกตาราง</button>
+          </div>
+        </div>
+
+        <!-- เปิดคลาสพิเศษ / สอนชดเชย (Manual Override) -->
+        <details class="bg-amber-50/60 rounded-xl p-3 border border-amber-200">
+          <summary class="text-xs font-bold text-amber-900 cursor-pointer">🎓 เปิดคลาสพิเศษ / สอนชดเชย นอกตารางสอน (Manual Override)</summary>
+          <div class="mt-3 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div class="lg:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">เลือกจากตารางเรียน / รายวิชา</label>
+                <select id="open-schedule-select" onchange="applyScheduleSelection()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                  <option value="">-- เลือกวิชาจากตารางสอน หรือกรอกเองด้านล่าง --</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">รหัสวิชา</label>
+                <input id="open-subject-code" type="text" placeholder="เช่น ว31105" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อวิชา</label>
+                <input id="open-subject-name" type="text" placeholder="เช่น วิทยาการคำนวณ 1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">ระดับชั้น / ห้องเรียน</label>
+                <input id="open-classroom" type="text" placeholder="เช่น ม.4/1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">คาบเรียน</label>
+                <select id="open-period" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                  <option value="คาบ 1">คาบ 1 (08:30 - 09:20)</option>
+                  <option value="คาบ 2">คาบ 2 (09:20 - 10:10)</option>
+                  <option value="คาบ 3">คาบ 3 (10:10 - 11:00)</option>
+                  <option value="คาบ 4">คาบ 4 (11:00 - 11:50)</option>
+                  <option value="คาบ 5">คาบ 5 (11:50 - 12:40)</option>
+                  <option value="คาบ 6">คาบ 6 (12:40 - 13:30)</option>
+                  <option value="คาบ 7">คาบ 7 (13:30 - 14:20)</option>
+                  <option value="คาบ 8">คาบ 8 (14:20 - 15:10)</option>
+                  <option value="คาบ 9">คาบ 9 (15:10 - 16:00)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">สัปดาห์ที่ (1–20)</label>
+                <select id="open-week" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"></select>
+              </div>
+              <div class="col-span-2 flex gap-2">
+                <button onclick="handleOpenClass()" class="flex-1 py-2 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm shadow transition">
+                  ▶️ เปิดคลาสพิเศษ
+                </button>
+                <button onclick="handleCloseClass()" class="flex-1 py-2 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow transition">
+                  ⏹️ ปิดคลาสทันที
+                </button>
+              </div>
+            </div>
           </div>
         </details>
       </div>
@@ -521,7 +558,7 @@
       </div>
     </section>
 
-    <!-- ผังที่นั่งคอมพิวเตอร์ 40 เครื่อง (แสดงภาพถ่ายนักเรียน + ห้อง + คาบ + เวลา) -->
+    <!-- ผังที่นั่งคอมพิวเตอร์ 40 เครื่อง -->
     <section id="seating-print-area" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-5">
       <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3">
         <div>
@@ -538,7 +575,7 @@
       <!-- แถวที่นั่ง 8 แถว x 5 เครื่อง (40 ถึง 1 จากหลังห้องมาหน้าห้อง) -->
       <div id="pc-seating-grid" class="space-y-2.5"></div>
 
-      <!-- พื้นที่หน้าห้องเรียน: โต๊ะส่งงาน, จอโปรเจ็คเตอร์, เครื่องครู, ประตูทางเข้า -->
+      <!-- พื้นที่หน้าห้องเรียน -->
       <div class="front-area mt-4 pt-3 border-t-2 border-dashed border-slate-300 space-y-2">
         <div class="grid grid-cols-5 gap-2 items-center">
           <div class="col-span-2"></div>
@@ -791,6 +828,13 @@
           }
 
           if (currentTeacher) {
+            const autoCfgRes = await callServer('getAutoScheduleSettings', []);
+            if (autoCfgRes && autoCfgRes.success) {
+              document.getElementById('auto-sched-enabled').checked = autoCfgRes.autoEnabled;
+              document.getElementById('auto-window-mins').value = autoCfgRes.windowMinutes || 30;
+              document.getElementById('auto-semester-start').value = autoCfgRes.semesterStartDate || '';
+            }
+
             const folderRes = await callServer('getPhotoFolderInfo', []);
             if (folderRes && folderRes.success) {
               document.getElementById('current-photo-folder-name').textContent =
@@ -822,19 +866,31 @@
         if (banner) banner.className = 'rounded-2xl p-4 border shadow-sm transition-all bg-emerald-50 border-emerald-300';
         if (badge) {
           badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white';
-          badge.textContent = '🟢 เปิดให้ลงทะเบียนเข้าใช้งาน';
+          badge.textContent = st.mode === 'AUTO_SCHEDULE'
+            ? `🟢 เปิดตามตารางสอนอัตโนมัติ (ปิดรับจองเวลา ${st.autoCloseAt} น.)`
+            : '🟢 เปิดคลาสพิเศษให้ลงทะเบียน';
         }
         if (title) title.textContent = `${st.subjectId} ${st.subjectName} (${st.classRoom})`;
-        if (meta) meta.textContent = `${st.period} | สัปดาห์ที่ ${st.week} | เปิดคลาสเมื่อ: ${st.openTime} • คลิกเครื่องที่ว่างเพื่อจองที่นั่งและถ่ายภาพยืนยันตัวตน`;
+        if (meta) {
+          meta.textContent = st.mode === 'AUTO_SCHEDULE'
+            ? `${st.period} | สัปดาห์ที่ ${st.week} | เปิดให้จอง 30 นาทีแรก (${st.openTime} - ${st.autoCloseAt} น.) • คลิกเครื่องที่ว่างเพื่อลงชื่อเข้าใช้งาน`
+            : `${st.period} | สัปดาห์ที่ ${st.week} | เปิดคลาสเมื่อ: ${st.openTime} • คลิกเครื่องที่ว่างเพื่อจองที่นั่งและถ่ายภาพยืนยันตัวตน`;
+        }
         if (subtitle) subtitle.textContent = `วิชา ${st.subjectId} ${st.subjectName} | ชั้น ${st.classRoom} | ${st.period} (สัปดาห์ที่ ${st.week})`;
       } else {
         if (banner) banner.className = 'rounded-2xl p-4 border shadow-sm transition-all bg-slate-100 border-slate-300';
         if (badge) {
           badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-600 text-white';
-          badge.textContent = '🔴 ปิดคลาสเรียน';
+          badge.textContent = '🔴 ปิดรับการลงทะเบียน';
         }
-        if (title) title.textContent = 'ยังไม่เปิดคลาสเรียนในขณะนี้';
-        if (meta) meta.textContent = 'กรุณารอคุณครูผู้สอนเปิดคลาสเรียนก่อนทำการเลือกเครื่องคอมพิวเตอร์';
+        if (title) {
+          title.textContent = st && st.nextClass
+            ? `คาบถัดไป: ${st.nextClass.subjectId} ${st.nextClass.subjectName} (${st.nextClass.classRoom}) เริ่ม ${st.nextClass.startStr} น.`
+            : 'ไม่อยู่ในช่วงเวลาเปิดลงทะเบียนตามตารางสอน';
+        }
+        if (meta) {
+          meta.textContent = 'ระบบจะเปิดให้จองอัตโนมัติเฉพาะ 30 นาทีแรกของคาบเรียนตามตารางสอน (ปิดรับจองก่อนหมดคาบ 20 นาที)';
+        }
         if (subtitle) subtitle.textContent = 'โรงเรียนคงคาราม อำเภอเมืองเพชรบุรี จังหวัดเพชรบุรี';
       }
     }
@@ -920,10 +976,10 @@
                 <span class="pc-title font-extrabold text-sm">เครื่องที่ ${pcNum}</span>
                 <span class="text-[10px] opacity-70">${pcInfo.assetCode}</span>
               </div>
-              <div class="font-bold text-xs sm:text-sm my-auto">ปิดคลาส</div>
-              <div class="text-[10px] opacity-70">รอครูเปิดคลาส</div>
+              <div class="font-bold text-xs sm:text-sm my-auto">ปิดรับลงทะเบียน</div>
+              <div class="text-[10px] opacity-70">เปิด 30 นาทีแรกของคาบ</div>
             `;
-            card.onclick = () => showToast('🔒 ยังไม่เปิดคลาสเรียน กรุณารอคุณครูผู้สอนเปิดคลาสก่อนทำการจองเครื่อง');
+            card.onclick = () => showToast('🔒 ขณะนี้ไม่อยู่ในช่วงเวลาเปิดลงทะเบียน (ระบบเปิดอัตโนมัติเฉพาะ 30 นาทีแรกของคาบเรียน)');
           }
 
           rowDiv.appendChild(card);
@@ -941,7 +997,7 @@
     // --- ระบบจองเครื่อง & กล้องเว็บแคม ---
     function openCheckinModal(pcNum, pcId) {
       if (!appState.activeSession || appState.activeSession.status !== 'OPEN') {
-        showToast('🔒 ยังไม่เปิดคลาสเรียน กรุณารอคุณครูผู้สอนเปิดคลาสก่อนทำการจองเครื่อง');
+        showToast('🔒 ขณะนี้ไม่อยู่ในช่วงเวลาเปิดลงทะเบียนตามตารางสอน');
         return;
       }
       selectedPcNum = pcNum;
@@ -1050,7 +1106,7 @@
       }
     }
 
-    // --- ระบบเข้าสู่ระบบครู & ควบคุมคลาส ---
+    // --- ระบบเข้าสู่ระบบครู & ตั้งค่าตารางสอนอัตโนมัติ ---
     function openLoginModal() {
       document.getElementById('modal-teacher-login').classList.remove('hidden');
       setTimeout(() => document.getElementById('login-username').focus(), 100);
@@ -1129,6 +1185,19 @@
           ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white'
           : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
+    }
+
+    async function handleSaveAutoScheduleSettings() {
+      const cfg = {
+        autoEnabled: document.getElementById('auto-sched-enabled').checked,
+        windowMinutes: Number(document.getElementById('auto-window-mins').value || 30),
+        semesterStartDate: document.getElementById('auto-semester-start').value
+      };
+      const res = await callServer('saveAutoScheduleSettings', [cfg]);
+      if (res && res.success) {
+        showToast('✅ ' + res.message);
+        refreshSystem();
+      }
     }
 
     function populateTeacherDropdowns() {
@@ -1237,7 +1306,7 @@
       }
     }
 
-    // --- รายงานประวัติการใช้งานเฉพาะเครื่อง (ตามหมายเลขเครื่อง & ช่วงวันที่) ---
+    // --- รายงานประวัติการใช้งานเฉพาะเครื่อง ---
     function getFilteredMachineLogs() {
       const targetPc = document.getElementById('machine-filter-pc').value;
       const startDate = document.getElementById('machine-filter-start').value;
